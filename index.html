@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angela Gonzalez | Digital Marketing Leader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #334155; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin: 0 auto; height: 300px; }
+        .active-nav { background-color: #0d9488; color: white; }
+        .nav-item { transition: all 0.2s ease-in-out; }
+        .nav-item:hover { background-color: #0f766e; color: white; }
+        .content-section { display: none; }
+        .content-section.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* FIX 1: Ensure main content is visible by default on large screens */
+        .mobile-menu { transition: transform 0.3s ease-in-out; }
+        /* Initial state for mobile: hidden */
+        .mobile-menu.closed { transform: translateX(-100%); }
+        /* FIX 2: Correct margin for mobile view to prevent main content from hiding behind sidebar */
+        .main-content-wrapper { transition: margin-left 0.3s ease-in-out; }
+        @media (max-width: 767px) {
+            .main-content-wrapper { margin-left: 0; }
+            .mobile-menu:not(.closed) ~ .main-content-wrapper {
+                /* Add margin to push content when menu is open on mobile */
+                margin-left: 16rem; /* Match md:w-64 */
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <button id="mobile-menu-btn" class="md:hidden fixed top-4 left-4 z-50 p-2 bg-slate-800 text-white rounded-lg">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+
+        <aside id="sidebar" class="mobile-menu closed w-full md:w-64 bg-slate-800 text-slate-100 p-6 md:relative md:translate-x-0 fixed inset-y-0 left-0 z-40 md:z-auto transition-transform">
+            <div class="text-center mb-10">
+                <h1 class="text-3xl font-bold text-white">Angela Gonzalez</h1>
+                <h2 class="text-md text-teal-300">Strategic Digital Marketing Leader</h2>
+                <p class="text-sm mt-2">561.440.3544</p>
+                <p class="text-xs text-slate-300">angelagonzalez0071@outlook.com</p>
+
+                <a href="www.linkedin.com/in/angela-gonzalez-2ab354390" target="_blank" rel="noopener" 
+                    class="inline-flex items-center mt-4 px-4 py-2 bg-[#0077b5] hover:bg-[#006699] text-white text-sm font-medium rounded-lg transition">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                    View LinkedIn
+                </a>
+            </div>
+
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#overview" class="nav-item active-nav flex items-center py-3 px-4 rounded-lg mb-2">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                        Overview
+                    </a></li>
+                    <li><a href="#experience" class="nav-item flex items-center py-3 px-4 rounded-lg mb-2">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        Experience
+                    </a></li>
+                    <li><a href="#skills" class="nav-item flex items-center py-3 px-4 rounded-lg mb-2">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M12 6a2 2 0 100-4 2 2 0 000 4zm0 14a2 2 0 100-4 2 2 0 000 4zm6-7a2 2 0 100-4 2 2 0 000 4zm-12 0a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+                        Skills
+                    </a></li>
+                    <li><a href="#development" class="nav-item flex items-center py-3 px-4 rounded-lg mb-2">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222 4 2.222V20M1 12l5.373-3.031a.903.903 0 011.254 0L12 12l5.373-3.031a.903.903 0 011.254 0L23 12"></path></svg>
+                        Professional Development
+                    </a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content-wrapper flex-1 md:ml-64 p-6 md:p-10">
+            <section id="overview" class="content-section active">
+                <h2 class="text-3xl font-bold text-slate-800 mb-2">Professional Summary</h2>
+                <p class="text-slate-600 mb-8 max-w-3xl">
+                    <strong>Strategic Digital Marketing & Solutions Leader</strong> with <strong>10+ years</strong> driving <strong>multi-channel growth</strong> and <strong>$2M+/mo ad spend</strong>. Delivered <strong>40% revenue growth</strong> and <strong>25% CAC reduction</strong> using data, AI, and agile execution. <strong>Certified ScrumMaster (CSM)</strong>.
+                </p>
+
+                <h3 class="text-2xl font-bold text-slate-800 mb-6">Key Achievements</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                        <h4 class="text-teal-600 font-bold text-4xl mb-2 stat-number" data-target="40">0%</h4>
+                        <p class="text-slate-500 font-medium">Revenue Growth</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                        <h4 class="text-teal-600 font-bold text-4xl mb-2">$<span class="stat-number" data-target="2">0</span>M+</h4>
+                        <p class="text-slate-500 font-medium">Ad Spend Managed</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                        <h4 class="text-teal-600 font-bold text-4xl mb-2 stat-number" data-target="25">0%</h4>
+                        <p class="text-slate-500 font-medium">CAC Reduction</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-700 mb-4 text-center">Core Growth Metrics</h3>
+                    <div class="chart-container">
+                        <canvas id="metricsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experience" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-8">Career Journey</h2>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div id="job-tabs" class="md:w-1/3 space-y-2"></div>
+                    <div id="job-details" class="md:w-2/3"></div>
+                </div>
+            </section>
+
+            <section id="skills" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-8">Core Competencies</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                        <h3 class="font-bold text-lg text-slate-700 border-b-2 border-teal-500 pb-2 mb-4">Digital Advertising</h3>
+                        <ul class="space-y-2 text-slate-600">
+                            <li><strong>PPC / SEM</strong></li>
+                            <li><strong>Google, Meta, Taboola</strong></li>
+                            <li>Affiliate & Partner Management</li>
+                            <li><strong>A/B Testing, CRO</strong></li>
+                            <li>Full-Funnel Content</li>
+                            <li><strong>Demand Gen (Email, Content)</strong></li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                        <h3 class="font-bold text-lg text-slate-700 border-b-2 border-teal-500 pb-2 mb-4">Data & AI</h3>
+                        <ul class="space-y-2 text-slate-600">
+                            <li>GA4, Microsoft Analytics</li>
+                            <li><strong>AI Platforms (Gen & Predictive)</strong></li>
+                            <li>Google Tag Manager</li>
+                            <li>Ahrefs, Forecasting</li>
+                            <li>Value Proposition</li>
+                            <li><strong>B2B/B2C Lead Gen</strong></li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                        <h3 class="font-bold text-lg text-slate-700 border-b-2 border-teal-500 pb-2 mb-4">Leadership & Tech</h3>
+                        <ul class="space-y-2 text-slate-600">
+                            <li><strong>GTM Strategy</strong></li>
+                            <li>Certified ScrumMaster (CSM)</li>
+                            <li>Team Leadership (25+)</li>
+                            <li><strong>C-Level & IT Alignment</strong></li>
+                            <li>WordPress, GoHighLevel</li>
+                            <li>HubSpot, Salesforce, Brevo</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="development" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-8">Professional Development</h2>
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                        <h3 class="font-bold text-lg text-slate-700">Certified ScrumMaster (CSM)</h3>
+                        <p class="text-slate-500">Scrum Alliance | Dec 2023</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                        <h3 class="font-bold text-lg text-slate-700">Master of Business Management</h3>
+                        <p class="text-slate-500">Entrepreneurial Management | Indian River State College | 2010–2014</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                        <h3 class="font-bold text-lg text-slate-700">Florida Health Insurance License</h3>
+                        <p class="text-slate-500">W811542 | Dec 2021 – Dec 2026</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                        <h3 class="font-bold text-lg text-slate-700">Digital Marketing Mastery</h3>
+                        <p class="text-slate-500">Issued Jun 2021</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                        <h3 class="font-bold text-lg text-slate-700">BS, Early Childhood Education</h3>
+                        <p class="text-slate-500">Treasure Coast College | 2001–2002</p>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 pt-8 mb-4 border-t">Community & Learning</h3>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                        <ul class="space-y-1 text-slate-600 list-disc pl-5">
+                            <li>Member: <strong>Analytics for Marketers</strong>, <strong>AI Powered Marketers</strong></li>
+                            <li>Active in <strong>Serious Scrum</strong> and <strong>Cohort</strong> learning groups</li>
+                            <li>Contributor: <strong>GitHub</strong>, <strong>Substack</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // === EXPERIENCE DATA ===
+    const experienceData = [
+        {
+            role: 'Chief Marketing Officer (Contract)',
+            company: 'Confidential',
+            dates: 'Jun 2025 – Oct 2025',
+            details: [
+                'Led 6-month marketing transformation: <strong>40% revenue growth</strong>, <strong>25% CAC reduction</strong>',
+                'Trained team on <strong>$2M/mo ad spend</strong> across Google, Meta, Taboola',
+                'Built KPI dashboards, GTM strategy, and lead vetting systems'
+            ]
+        },
+        {
+            role: 'Chief Marketing Officer',
+            company: 'Senior Healthcare Advisors',
+            dates: 'Sep 2020 – Mar 2025',
+            details: [
+                'Drove <strong>40% revenue growth</strong> and <strong>25% CAC reduction</strong>',
+                'Managed <strong>$2M+/mo</strong> in paid media',
+                'Led 25-person team with full-funnel content and sales enablement'
+            ]
+        },
+        {
+            role: 'Director Sales & Marketing',
+            company: 'Remington Hospitality',
+            dates: 'Nov 2017 – Aug 2020',
+            details: [
+                '<strong>20% market share growth</strong> via SEO and content',
+                '<strong>30% visibility boost</strong>, <strong>15% budget optimization</strong>'
+            ]
+        },
+        {
+            role: 'Marketing and Sales Director',
+            company: 'ITEX (RBBTRADE)',
+            dates: 'Sep 2014 – Oct 2017',
+            details: [
+                '<strong>98% client retention</strong> via B2B content',
+                '<strong>45% market expansion</strong> with data-driven campaigns'
+            ]
+        },
+        {
+            role: 'Marketing Account Manager',
+            company: 'EZ Hospitality',
+            dates: 'Jun 2010 – Sep 2014',
+            details: [
+                'Launched initiatives driving <strong>25% engagement</strong>',
+                'Expanded market share <strong>15%</strong> via CRM analytics'
+            ]
+        },
+        {
+            role: 'National Operational Compliance Specialist',
+            company: 'Tutor Time Childcare',
+            dates: 'Apr 2001 – May 2010',
+            details: [
+                'Led team of 6 in marketing launches',
+                'Grew engagement <strong>25%</strong> with data reports'
+            ]
+        }
+    ];
+
+    // === Render Tabs ===
+    const jobTabs = document.getElementById('job-tabs');
+    const jobDetails = document.getElementById('job-details');
+
+    experienceData.forEach((job, i) => {
+        const tab = document.createElement('button');
+        tab.className = `w-full text-left p-4 rounded-lg transition-colors ${i === 0 ? 'bg-teal-600 text-white' : 'bg-white hover:bg-slate-100'}`;
+        tab.dataset.index = i;
+        tab.innerHTML = `<p class="font-bold">${job.role}</p><p class="text-sm">${job.company}</p>`;
+        jobTabs.appendChild(tab);
+
+        const panel = document.createElement('div');
+        panel.className = `job-detail-panel ${i === 0 ? 'block' : 'hidden'}`;
+        panel.dataset.index = i;
+        panel.innerHTML = `
+            <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                <h3 class="text-2xl font-bold text-slate-800">${job.role}</h3>
+                <p class="text-teal-600 font-semibold">${job.company}</p>
+                <p class="text-sm text-slate-500 mb-4">${job.dates}</p>
+                <ul class="space-y-3 list-disc list-inside text-slate-600">
+                    ${job.details.map(d => `<li>${d}</li>`).join('')}
+                </ul>
+            </div>`;
+        jobDetails.appendChild(panel);
+    });
+
+    jobTabs.addEventListener('click', e => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        const i = btn.dataset.index;
+        jobTabs.querySelectorAll('button').forEach(b => {
+            b.classList.remove('bg-teal-600', 'text-white');
+            b.classList.add('bg-white', 'hover:bg-slate-100');
+        });
+        btn.classList.add('bg-teal-600', 'text-white');
+        jobDetails.querySelectorAll('.job-detail-panel').forEach(p => p.classList.add('hidden'));
+        jobDetails.querySelector(`[data-index="${i}"]`).classList.remove('hidden');
+    });
+
+    // === Navigation ===
+    document.querySelectorAll('#main-nav a').forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const id = link.getAttribute('href').slice(1);
+            document.querySelectorAll('#main-nav a').forEach(a => a.classList.remove('active-nav'));
+            link.classList.add('active-nav');
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            
+            // Close mobile menu after selection
+            if (window.innerWidth < 768) {
+                document.getElementById('sidebar').classList.add('closed');
+            }
+        });
+    });
+
+    // === Mobile Menu ===
+    const sidebar = document.getElementById('sidebar');
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mainContent = document.querySelector('.main-content-wrapper');
+
+    menuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('closed');
+    });
+
+    // Initialize sidebar state on load for mobile
+    if (window.innerWidth < 768) {
+        sidebar.classList.add('closed');
+    } else {
+        sidebar.classList.remove('closed');
+    }
+
+    // === Chart ===
+    new Chart(document.getElementById('metricsChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Revenue Growth', 'CAC Reduction', 'Lead Increase'],
+            datasets: [{
+                label: 'Impact',
+                data: [40, 25, 40],
+                backgroundColor: '#0d9488',
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, max: 50 } },
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    // === Stat Animation ===
+    document.querySelectorAll('.stat-number').forEach(el => {
+        const target = parseInt(el.dataset.target);
+        let current = 0;
+        const step = target / 50;
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+                el.textContent = target;
+                clearInterval(timer);
+            } else {
+                el.textContent = Math.ceil(current);
+            }
+        }, 30);
+    });
+});
+</script>
+</body>
+</html>
